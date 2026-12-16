@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Chocodada</title>
+<style>
+:root{--bg:#f4ece6;--card:#fff;--ink:#2a1a12;--mute:#7a6458;--line:#e2d4ca;--choc:#4a2617;--acc:#a8233a;--gold:#e0a63a;--ok:#2f7d4f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Roboto,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--choc);color:#fff4e8;display:flex;align-items:center;gap:12px;padding:12px 16px;box-shadow:0 2px 8px #0003}
+.bar h1{margin:0;font-size:21px;font-weight:700;line-height:1.1}
+.bar small{display:block;font-size:13px;color:#e9c9a8;font-weight:500}
+.bar svg{flex:none}
+
+main{max-width:720px;margin:auto;padding:14px 12px 100px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px;margin-bottom:10px}
+.q.err{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.t{display:block;font-weight:600;margin-bottom:10px}
+.req{color:var(--acc)}
+input[type=text],input[type=tel],input[type=number],select{width:100%;font-size:16px;padding:10px 12px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:#fbf7f4;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.ck{display:flex;align-items:center;gap:12px;min-height:46px}
+.ck input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.em{display:none;color:var(--acc);font-size:14px;margin-top:8px}
+.q.err .em{display:block}
+.head{background:var(--card);border:1px solid var(--line);border-top:7px solid var(--acc);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.head h2{margin:0 0 2px;font-size:20px}
+.head p{margin:0;color:var(--mute);font-size:14px}
+.gps{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.gps button{display:flex;align-items:center;gap:8px;background:var(--choc);color:#fff;border:0;border-radius:10px;padding:0 16px;min-height:46px;font-weight:600}
+.gps span{font-size:13px;color:var(--mute);align-self:center}
+.acts{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;background:var(--acc);color:#fff;border:0;border-radius:12px;min-height:52px;font-weight:700;font-size:17px}
+.btn2{background:var(--card);color:var(--acc);border:1px solid var(--line);border-radius:12px;min-height:52px;padding:0 16px;font-weight:600}
+.editing{background:var(--gold);color:var(--choc);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-weight:600;display:none}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tools input{flex:1 1 100%}
+.tools button{flex:1;background:var(--choc);color:#fff;border:0;border-radius:10px;min-height:46px;font-weight:600}
+.stat{display:flex;gap:8px;margin-bottom:10px}
+.stat div{flex:1;background:var(--choc);color:#fff4e8;border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:26px;line-height:1.1;color:var(--gold)}
+.stat span{font-size:13px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.rec h3{margin:0;font-size:18px}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:#f6e3bf;border-radius:6px;padding:2px 8px;font-size:13px}
+.rec details{margin-top:8px}
+.rec summary{color:var(--acc);font-weight:600;min-height:36px;padding-top:4px}
+dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 12px;font-size:14px;margin:8px 0}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+dd a{color:var(--acc)}
+.ra{display:flex;gap:8px}
+.ra button{flex:1;min-height:42px;border-radius:10px;font-weight:600;background:none;border:1px solid var(--choc);color:var(--choc)}
+.ra .del{border-color:var(--acc);color:var(--acc)}
+.empty{text-align:center;color:var(--mute);padding:50px 10px}
+
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;box-shadow:0 -2px 10px #0001}
+nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;min-height:62px;color:var(--mute);font-size:13px;font-weight:600}
+nav button svg{width:26px;height:26px}
+nav button.on{color:var(--acc)}
+#cnt{background:var(--acc);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-inline-start:4px}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;display:none;z-index:9;max-width:90vw;text-align:center}
+#copyBox{display:none;width:100%;height:120px;font:12px monospace;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="bar">
+<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="6" fill="#7a3f24"/><g fill="#5a2c18"><rect x="8" y="12" width="9" height="11" rx="2"/><rect x="19.5" y="12" width="9" height="11" rx="2"/><rect x="31" y="12" width="9" height="11" rx="2"/><rect x="8" y="25" width="9" height="11" rx="2"/><rect x="19.5" y="25" width="9" height="11" rx="2"/><rect x="31" y="25" width="9" height="11" rx="2"/></g><path d="M30 8h14v12z" fill="#e0a63a"/></svg>
+<div><h1>Chocodada</h1><small id="sub">Nouvelle fiche PDV</small></div>
+</div>
+
+<main>
+<section id="vNew">
+<div class="editing" id="editBar">Modification d'une fiche</div>
+<div class="head"><h2>Fiche de renseignement PDV</h2><p><span class="req">*</span> Indique une question obligatoire</p></div>
+<form id="f" novalidate autocomplete="off"></form>
+<div class="acts"><button class="btn" id="save" type="button">Enregistrer</button><button class="btn2" id="clear" type="button">Effacer</button></div>
+</section>
+
+<section id="vList" hidden>
+<div class="stat"><div><b id="sTot">0</b><span>Fiches</span></div><div><b id="sDay">0</b><span>Aujourd'hui</span></div></div>
+<div class="tools"><input type="text" id="search" placeholder="Rechercher (nom, commune, tél…)"><button id="exp" type="button">Exporter Excel</button><button id="share" type="button">Partager</button></div>
+<textarea id="copyBox" readonly></textarea>
+<div id="list"></div>
+</section>
+</main>
+
+<nav>
+<button id="tNew" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Nouvelle fiche</button>
+<button id="tList" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Enregistrements<span id="cnt">0</span></span></button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const KEY='chocodada_pdv_v1';
+const F=[
+ {k:'van',l:'VAN',r:1,t:'sel',o:Array.from({length:10},(_,i)=>'VAN '+String(i+1).padStart(2,'0'))},
+ {k:'region',l:'Région',r:1,t:'sel',o:['Centre','Est','Ouest','Sud']},
+ {k:'typeClient',l:'Type Client',r:1,t:'ck',o:['Produit pâtisserie','Supérette','Pâtisserie','École']},
+ {k:'nom',l:'Nom et prénom',r:1,t:'text'},
+ {k:'nomCommercial',l:'Nom Commercial',t:'text'},
+ {k:'adresse',l:'Adresse du local',r:1,t:'text'},
+ {k:'commune',l:'Commune',r:1,t:'text'},
+ {k:'tel',l:'Tél',r:1,t:'tel'},
+ {k:'annee',l:"Année début d'activité",r:1,t:'num'},
+ {k:'zone',l:'Zone de chalandise',r:1,t:'sel',o:['Urbaine','Semi-urbaine','Rurale']},
+ {k:'referencement',l:'Référencement produit',r:1,t:'sel',o:['Référencé','Partiellement référencé','Non référencé']},
+ {k:'branding',l:'Type de Branding',r:1,t:'ck',o:['Tinda','Habillage Vitrine','Enseigne','Panneaux Interne','Display','Aucun']},
+ {k:'panel',l:'Panel',r:1,t:'sel',o:['A','B','C']},
+ {k:'sortie',l:'Sortie de caisse',r:1,t:'sel',o:['Faible','Moyenne','Forte']},
+ {k:'localisation',l:'Localisation',t:'loc'}
+];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const isApp=!!window.Android;
+const form=$('f');
+
+form.innerHTML=F.map(f=>{
+ const lab=esc(f.l)+(f.r?' <span class="req">*</span>':'');
+ let inp;
+ if(f.t==='sel')inp=`<select id="i_${f.k}"><option value="">Sélectionner</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+ else if(f.t==='ck')inp=f.o.map(o=>`<label class="ck"><input type="checkbox" name="${f.k}" value="${esc(o)}"> ${esc(o)}</label>`).join('');
+ else if(f.t==='loc')inp=`<input id="i_${f.k}" type="text" placeholder="Votre réponse"><div class="gps"><button type="button" id="gpsBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Ma position GPS</button><span id="gpsMsg"></span></div>`;
+ else inp=`<input id="i_${f.k}" type="${f.t==='tel'?'tel':f.t==='num'?'number':'text'}" ${f.t==='num'?'inputmode="numeric"':''} placeholder="Votre réponse">`;
+ const tag=f.t==='ck'?'div':'label';
+ return `<div class="q" id="q_${f.k}"><${tag} class="t" ${f.t!=='ck'?`for="i_${f.k}"`:''}>${lab}</${tag}>${inp}<div class="em">Cette question est obligatoire.</div></div>`;
+}).join('');
+
+const toast=(m,bad)=>{const t=$('toast');t.textContent=m;t.style.background=bad?'var(--acc)':'var(--ok)';t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+
+/* stockage */
+let recs=[];
+try{recs=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){recs=[]}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(recs));return true}catch(e){toast('Erreur de stockage',1);return false}};
+
+/* formulaire */
+let editId=null;
+const read=()=>{const o={};for(const f of F){o[f.k]=f.t==='ck'?[...form.querySelectorAll(`input[name="${f.k}"]:checked`)].map(x=>x.value):$('i_'+f.k).value.trim()}return o};
+const fill=r=>{for(const f of F){if(f.t==='ck')form.querySelectorAll(`input[name="${f.k}"]`).forEach(x=>x.checked=(r[f.k]||[]).includes(x.value));else $('i_'+f.k).value=r[f.k]||''}};
+const validate=o=>{let first=null;for(const f of F){const bad=!!f.r&&(Array.isArray(o[f.k])?!o[f.k].length:!o[f.k]);$('q_'+f.k).classList.toggle('err',bad);if(bad&&!first)first=$('q_'+f.k)}return first};
+const unerr=e=>{const q=e.target.closest('.q');if(q)q.classList.remove('err')};
+form.addEventListener('input',unerr);form.addEventListener('change',unerr);
+const clear=()=>{form.reset();form.querySelectorAll('.q').forEach(q=>q.classList.remove('err'));editId=null;$('editBar').style.display='none';$('gpsMsg').textContent='';$('save').textContent='Enregistrer'};
+$('clear').onclick=clear;
+
+$('save').onclick=()=>{
+ const o=read();const bad=validate(o);
+ if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});toast('Remplissez les champs obligatoires',1);return}
+ if(editId){const i=recs.findIndex(r=>r.id===editId);if(i>=0){o.id=editId;o.createdAt=recs[i].createdAt;o.updatedAt=Date.now();recs[i]=o}}
+ else{o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);o.createdAt=Date.now();recs.unshift(o)}
+ if(!persist())return;
+ const wasEdit=!!editId;clear();render();scrollTo(0,0);
+ toast(wasEdit?'Fiche modifiée':'Fiche enregistrée');
+ if(wasEdit)tab('list');
+};
+
+/* GPS */
+const setLoc=(lat,lng,acc)=>{$('i_localisation').value=lat.toFixed(6)+', '+lng.toFixed(6);$('gpsMsg').textContent='Précision ± '+acc+' m';$('gpsBtn').disabled=false;$('q_localisation').classList.remove('err')};
+window.onLoc=(lat,lng,acc)=>setLoc(lat,lng,acc);
+window.onLocErr=m=>{$('gpsMsg').textContent=m;$('gpsBtn').disabled=false;toast(m,1)};
+$('gpsBtn').onclick=()=>{
+ $('gpsBtn').disabled=true;$('gpsMsg').textContent='Recherche de la position…';
+ if(isApp){Android.getLocation();return}
+ if(!navigator.geolocation){onLocErr('GPS indisponible');return}
+ navigator.geolocation.getCurrentPosition(p=>setLoc(p.coords.latitude,p.coords.longitude,Math.round(p.coords.accuracy)),()=>onLocErr('Position indisponible'),{enableHighAccuracy:true,timeout:25000});
+};
+
+/* liste */
+const fmt=ts=>{const d=new Date(ts);return d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+const mapLink=v=>/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(v)?`<a href="https://maps.google.com/?q=${encodeURIComponent(v.replace(/\s/g,''))}">${esc(v)}</a>`:/^https:\/\//.test(v)?`<a href="${esc(v)}">${esc(v)}</a>`:esc(v);
+const render=()=>{
+ $('cnt').textContent=recs.length;$('sTot').textContent=recs.length;
+ const today=new Date().toDateString();
+ $('sDay').textContent=recs.filter(r=>new Date(r.createdAt).toDateString()===today).length;
+ const q=$('search').value.toLowerCase().trim();
+ const rows=recs.filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q));
+ const L=$('list');
+ if(!rows.length){L.innerHTML=`<div class="empty">${recs.length?'Aucun résultat.':'Aucune fiche enregistrée pour le moment.'}</div>`;return}
+ L.innerHTML=rows.map(r=>`<div class="rec"><h3>${esc(r.nomCommercial||r.nom)}</h3><div class="meta">${esc(r.commune)} · ${esc(r.van)} · ${esc(r.tel)} · ${esc(fmt(r.createdAt))}</div><div class="tags">${(r.typeClient||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><details><summary>Voir la fiche</summary><dl>${F.map(f=>{const v=Array.isArray(r[f.k])?r[f.k].join(', '):r[f.k];return `<dt>${esc(f.l)}</dt><dd>${v?(f.k==='localisation'?mapLink(v):esc(v)):'—'}</dd>`}).join('')}</dl><div class="ra"><button class="edit" data-id="${esc(r.id)}">Modifier</button><button class="del" data-id="${esc(r.id)}">Supprimer</button></div></details></div>`).join('');
+};
+$('search').oninput=render;
+$('list').onclick=e=>{
+ const ed=e.target.closest('.edit');
+ if(ed){const r=recs.find(x=>x.id===ed.dataset.id);if(!r)return;clear();fill(r);editId=r.id;$('editBar').style.display='block';$('save').textContent='Enregistrer les modifications';tab('new');return}
+ const b=e.target.closest('.del');if(!b)return;
+ if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmer ?';return}
+ recs=recs.filter(r=>r.id!==b.dataset.id);persist();render();toast('Fiche supprimée');
+};
+
+/* export */
+const csv=()=>{
+ const c=v=>{v=Array.isArray(v)?v.join(' / '):String(v??'');return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ return '﻿'+[['Date',...F.map(f=>f.l)].map(c).join(';'),...recs.map(r=>[fmt(r.createdAt),...F.map(f=>r[f.k])].map(c).join(';'))].join('\r\n');
+};
+const fname=()=>{const d=new Date();return `chocodada_pdv_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.csv`};
+$('exp').onclick=()=>{
+ if(!recs.length){toast('Aucune fiche à exporter',1);return}
+ if(isApp){Android.saveFile(fname(),csv());return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download=fname();a.click()}catch(e){$('copyBox').style.display='block';$('copyBox').value=csv()}
+};
+$('share').onclick=async()=>{
+ if(!recs.length){toast('Aucune fiche à partager',1);return}
+ if(isApp){Android.shareFile(fname(),csv());return}
+ try{await navigator.clipboard.writeText(csv().slice(1));toast('Copié')}catch(e){$('copyBox').style.display='block';$('copyBox').value=csv().slice(1)}
+};
+
+/* navigation */
+const tab=n=>{const nw=n==='new';$('tNew').classList.toggle('on',nw);$('tList').classList.toggle('on',!nw);$('vNew').hidden=!nw;$('vList').hidden=nw;$('sub').textContent=nw?(editId?'Modifier la fiche':'Nouvelle fiche PDV'):'Enregistrements';scrollTo(0,0)};
+$('tNew').onclick=()=>tab('new');$('tList').onclick=()=>tab('list');
+window.appBack=()=>{if($('vNew').hidden){tab('new');return true}if(editId){clear();tab('list');return true}return false};
+
+render();
+}
+</script>
+</body>
+</html>
