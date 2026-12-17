@@ -109,12 +109,6 @@ const F=[
  {k:'adresse',l:'Adresse du local',r:1,t:'text'},
  {k:'commune',l:'Commune',r:1,t:'text'},
  {k:'tel',l:'Tél',r:1,t:'tel'},
- {k:'annee',l:"Année début d'activité",r:1,t:'num'},
- {k:'zone',l:'Zone de chalandise',r:1,t:'sel',o:['Urbaine','Semi-urbaine','Rurale']},
- {k:'referencement',l:'Référencement produit',r:1,t:'sel',o:['Référencé','Partiellement référencé','Non référencé']},
- {k:'branding',l:'Type de Branding',r:1,t:'ck',o:['Tinda','Habillage Vitrine','Enseigne','Panneaux Interne','Display','Aucun']},
- {k:'panel',l:'Panel',r:1,t:'sel',o:['A','B','C']},
- {k:'sortie',l:'Sortie de caisse',r:1,t:'sel',o:['Faible','Moyenne','Forte']},
  {k:'localisation',l:'Localisation',t:'loc'}
 ];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
